@@ -138,7 +138,7 @@ const days=[
   ["08:45","Meet at the terminal","Patels and Boltons together."],
   ["09:00","easyJet bag drop","Bag drop closes 11:00."],
   ["09:15","Prebook Security","Slot 09:15–09:30. The QR code (4 passengers) is in Bookings.",0,"p"],
-  ["09:15","Prebook Security","Book the free 09:15 slot at ltn.seamless.aero (search flight 2543, 19 Dec).",1,"b"],
+  ["09:15","Prebook Security","Booked. Show the QR code from your Prebook Security email.",0,"b"],
   ["09:30","My Lounge (airside)","Patels WSH1170396 · Boltons WSH1170398. Bring boarding pass, passport and Priority Pass."],
   ["11:00","Head to the gate",""],
   ["12:00","EZY2543 Luton → Geneva","easyJet ref KDBKZ9M, seats 9A–9D.",0,"p"],
@@ -177,7 +177,7 @@ const books=[
  ["Getting to Luton","TBC","How you're travelling and when you'll arrive. Aim for 08:45.",1,0,0,0,"b"],
  ["Prebook Security · Luton","EZY2543 · 4 pax","Sat 19, 09:15–09:30. Tap for QR code",0,
   [["Slot","Sat 19 Dec, 09:15–09:30 (±15 min window)"],["Show","QR code at the queue entrance"]],["docs/security-qr.png"],0,"p"],
- ["Prebook Security","TBC","Free. Book the 09:15 slot at ltn.seamless.aero: search flight 2543, 19 Dec.",1,0,0,0,"b"],
+ ["Prebook Security · Luton","Booked","Sat 19 Dec, EZY2543. QR code is in the Boltons’ email",0,[["Status","Booked"],["Show","QR code from your Prebook Security email at the queue entrance"],["Window","15 minutes either side of your slot"]],0,0,"b"],
  ["Lounge · My Lounge Luton","WSH1170396","Arrive 09:30–09:45",0,
   [["Booking","WSH1170396 · 4 adults · Priority Pass (Rita)"],["Arrive","09:30–09:45, airside after security"],["Bring","Booking ref, boarding pass, photo ID, Priority Pass"],["Max stay","3 hours before the flight"]],0,0,"p"],
  ["Lounge · My Lounge Luton","WSH1170398","Arrive 09:30–09:45, with the Patels",0,
@@ -204,13 +204,13 @@ const hire=[["Dipesh","Performance ski + boots","Helmet"],["Rita","Evolution ski
 $("hire").innerHTML=hire.map(r=>`<tr>${r.map(c=>`<td style="padding:6px 0;border-top:1px solid var(--line)">${esc(c)}</td>`).join("")}</tr>`).join("");
 
 // [id, text, family]
-const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Forward your easyJet confirmation to dpeche.uk@gmail.com","b"],["b-lut","Tell Dipesh how you're getting to Luton and when","b"],["b-sec","Book the free 09:15 Prebook Security slot","b"],["b-acc","Forward accommodation, ski hire and lift pass confirmations to dpeche.uk@gmail.com","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
+const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Forward your easyJet confirmation to dpeche.uk@gmail.com","b"],["b-lut","Tell Dipesh how you're getting to Luton and when","b"],["b-acc","Forward accommodation, ski hire and lift pass confirmations to dpeche.uk@gmail.com","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
 let done={};try{done=JSON.parse(localStorage.getItem("arc-todo2")||"{}")}catch(e){}
 const drawTodo=()=>{$("todo").innerHTML=todo.filter(t=>vis(t[2])).map(([id,t,w])=>`<label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:6px 0"><input type="checkbox" data-i="${id}" ${done[id]?"checked":""} style="width:22px;height:22px;accent-color:var(--acc);flex:none"><span style="${done[id]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}${chip(w)}</span></label>`).join("")};
 $("todo").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("arc-todo2",JSON.stringify(done))}catch(x){}drawTodo()});
 $("reset").addEventListener("click",()=>{done={};try{localStorage.removeItem("arc-todo2")}catch(x){}drawTodo()});
 
-const drawAll=()=>{$("sortme").innerHTML=esc(sortme[fam])+(fam==="b"?`<a href="mailto:dpeche.uk@gmail.com?subject=Ski%20trip%20-%20Bolton%20bookings">dpeche.uk@gmail.com</a>. They'll appear here automatically. Also book the free 09:15 Prebook Security slot.`:"");drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
+const drawAll=()=>{$("sortme").innerHTML=esc(sortme[fam])+(fam==="b"?`<a href="mailto:dpeche.uk@gmail.com?subject=Ski%20trip%20-%20Bolton%20bookings">dpeche.uk@gmail.com</a>. They'll appear here automatically.`:"");drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
 $("fam").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;fam=f;try{localStorage.setItem("arc-fam",f)}catch(x){}drawAll()});
 drawAll();
 
