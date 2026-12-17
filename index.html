@@ -17,6 +17,11 @@ a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .mut{color:var(--mut);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
 .flag{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 16px;margin:10px 0;font-weight:600}
 .ref{font-weight:800;letter-spacing:.02em}
+details.doc summary{list-style:none;cursor:pointer}details.doc summary::-webkit-details-marker{display:none}
+.more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--acc)}.more::after{content:" ▾"}details[open] .more::after{content:" ▴"}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;margin:12px 0;font-weight:400}dt{color:var(--mut);font-size:14px}dd{margin:0}
+details.doc img{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin:10px 0;background:#fff}
+.pdf{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -119,10 +124,10 @@ const days=[
   ["08:30","Parking opens","Terminal Car Park 1, ref AXG6PM8W5. Sat nav: LU2 9DH. The barrier reads the number plate."],
   ["08:45","Arrive at the terminal","Boltons: meet the Patels here."],
   ["09:00","easyJet bag drop","Bag drop closes 11:00."],
-  ["09:15","Prebook Security","Slot 09:15–09:30, entry allowed 09:00–09:30. Have the QR code ready."],
+  ["09:15","Prebook Security","Slot 09:15–09:30, entry allowed 09:00–09:30. The QR code is in Bookings → Prebook Security."],
   ["09:30","My Lounge (airside)","Patels WSH1170396 · Boltons WSH1170398. Bring boarding pass, passport and Priority Pass."],
   ["11:00","Head to the gate",""],
-  ["12:00","EZY2543 Luton → Geneva","easyJet ref KDBKZ9M (Patels)."],
+  ["12:00","EZY2543 Luton → Geneva","easyJet ref KDBKZ9M (Patels), seats 9A–9D."],
   ["14:45","Land in Geneva","Local time, one hour ahead of the UK."],
   ["15:30","Transfer to Arc 2000","About 3 hours, with snow forecast that evening. Company and pickup time to be confirmed.","tbc"],
   ["17:00","Check in at Chalet Altitude","316 route des Arolles. Reception is open until 22:00 on Saturdays. If you'll be late, call +33 4 79 04 03 72 before 18:00."],
@@ -136,25 +141,36 @@ const days=[
  {d:"Sat 26 Dec",t:"Home",s:[
   ["10:00","Check out of the chalet","Keys back and inventory check. Take the bins down."],
   ["12:00","Leave for Geneva","Suggested time: allows about 3 hours plus snow.","tbc"],
-  ["17:15","EZY2546 Geneva → Luton",""],
+  ["15:15","Geneva bag drop opens","Bag drop closes 16:25."],
+  ["17:15","EZY2546 Geneva → Luton","Seats 8A–8D."],
   ["18:00","Land at Luton",""],
   ["19:30","Parking booking ends","There's a 2-hour grace period after that."]]}
 ];
 $("days").innerHTML=days.map(x=>`<div class="day"><b>${esc(x.d)}</b><span>${esc(x.t)}</span></div>`+x.s.map(s=>`<div class="step"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b>${s[3]?'<span class="tbc">TBC</span>':''}${s[2]?`<p>${esc(s[2])}</p>`:''}</div></div>`).join("")).join("");
 
+// [title, ref, summary, flag, detail rows, images, pdf]
 const books=[
- ["Flights · easyJet","KDBKZ9M","Out: EZY2543 Sat 19, Luton 12:00 → Geneva 14:45. Back: EZY2546 Sat 26, Geneva 17:15 → Luton 18:00. Online check-in closes 2 hours before departure."],
- ["Parking · Luton Terminal Car Park 1","AXG6PM8W5","Sat 19 08:30 → Sat 26 19:30. Paid £132.49."],
- ["Prebook Security · Luton","QR by email","Sat 19, 09:15–09:30 slot."],
- ["Lounge · My Lounge Luton","WSH1170396 / WSH1170398","Patels and Boltons, arriving 09:30–09:45."],
- ["Package · Erna Low","0007-00A2F1C","Lift passes and ski hire. Erna Low: +44 161 711 1932."],
- ["Lift passes · Les Arcs Classic","0007-00A2F1C","3 adult + 1 junior (13–17), 6 days from Sun 20. Prepaid. Collect at the pass office next to the ESF."],
- ["Accommodation · Chalet Altitude","Check","316 route des Arolles, Arc 2000. Check-in 17:00 Sat 19, check-out 10:00 Sat 26. Reception +33 4 79 04 03 72 · reception2000@chalet-altitude.com","flag"],
- ["Transfer · Geneva ↔ Arc 2000","TBC","Company, pickup time and reference. If hiring a car: winter tyres or chains.","flag"],
- ["Travel insurance","TBC","Must include winter sports and mountain rescue.","flag"],
- ["Boltons","TBC","Flight reference, security slot and how they're getting to Luton.","flag"]
+ ["Flights · easyJet","KDBKZ9M","Out EZY2543 Sat 19 12:00 · Back EZY2546 Sat 26 17:15",0,
+  [["Out","EZY2543 Sat 19 Dec, Luton 12:00 → Geneva 14:45"],["Luton bag drop","09:00–11:00"],["Seats out","Dipesh 9A · Rita 9B · Anoushka 9C · Amber 9D"],["Back","EZY2546 Sat 26 Dec, Geneva 17:15 → Luton 18:00"],["Geneva bag drop","15:15–16:25"],["Seats back","Dipesh 8A · Rita 8B · Anoushka 8C · Amber 8D"],["Bags","4 × 23 kg hold bags + 1 under-seat bag each (45 × 36 × 20 cm)"],["Check-in","Online, closes 2 h before departure. Passport details needed."]]],
+ ["Parking · Luton Terminal Car Park 1","AXG6PM8W5","Sat 19 08:30 → Sat 26 19:30",0,
+  [["Entry","Sat 19 Dec 08:30"],["Exit by","Sat 26 Dec 19:30 (2 h grace)"],["Sat nav","LU2 9DH"],["Barrier","Number-plate recognition. If it doesn't open, take a ticket and quote the booking ref on exit."],["Paid","£132.49"],["Help","0345 303 7397 · luton.customerservices@apcoa.com"]]],
+ ["Prebook Security · Luton","EZY2543 · 4 pax","Sat 19, 09:15–09:30. Tap for QR code",0,
+  [["Slot","Sat 19 Dec, 09:15–09:30 (±15 min window)"],["Show","QR code at the queue entrance"]],["docs/security-qr.png"]],
+ ["Lounge · My Lounge Luton","WSH1170396 / WSH1170398","Arrive 09:30–09:45",0,
+  [["Patels","WSH1170396 · 4 adults · Priority Pass (Rita)"],["Boltons","WSH1170398"],["Arrive","09:30–09:45, airside after security"],["Bring","Booking ref, boarding pass, photo ID, Priority Pass"],["Max stay","3 hours before the flight"]]],
+ ["Lift passes · Les Arcs Classic","0007-00A2F1C","3 adult + 1 junior, 6 days from Sun 20 · prepaid",0,
+  [["Passes","3 × adult family (18–64), 1 × junior family (13–17)"],["Valid","6 days from Sun 20 Dec"],["Collect","Pass office next to the ESF and medical centre. Show this voucher; nothing to pay."],["Erna Low","+44 161 711 1932"]],["docs/lift-passes-1.jpg"],"docs/lift-passes.pdf"],
+ ["Ski hire · Skiset Arolles","0007-00A2F1C","4 packs + helmets, 6 days",0,
+  [["Shop","386 route des Arolles, Résidence Les Arolles"],["Hours","Sat 09:00–19:00 · Sun 08:30–18:30 · Mon 09:00–12:30, 15:00–18:30 · Tue–Thu 09:00–11:30, 15:00–18:30 · Fri 09:00–12:30, 14:00–19:00"],["Rules","All four collect together. Physical card for the deposit; no phone wallets."],["Provider ref","TR26-0063968"]],["docs/ski-hire-1.jpg","docs/ski-hire-2.jpg"],"docs/ski-hire.pdf"],
+ ["Accommodation · Chalet Altitude","Check","Voucher says “no accom”. Confirm the chalet booking directly.",1,
+  [["Address","316 route des Arolles, Arc 2000, 73700 Bourg Saint Maurice"],["Check-in","From 17:00 Sat 19 Dec"],["Check-out","By 10:00 Sat 26 Dec, with inventory check"],["Reception","Sat 08:00–22:00 · Sun–Fri 08:00–13:00, 16:00–21:00"],["Late arrival","Call +33 4 79 04 03 72 before 18:00"],["Email","reception2000@chalet-altitude.com"],["Deposit","€500, cash or card (not Amex)"],["Tourist tax","About €3.70 per person per night"],["Extras","Logs €12 · washer and dryer €12 per wash · bathrobe €10/week"]],["docs/accommodation-1.jpg","docs/accommodation-2.jpg"],"docs/accommodation.pdf"],
+ ["Transfer · Geneva ↔ Arc 2000","TBC","Company, pickup time and reference. If hiring a car: winter tyres or chains.",1],
+ ["Travel insurance","TBC","Must include winter sports and mountain rescue.",1],
+ ["Boltons","TBC","Flight reference, security slot and how they're getting to Luton.",1]
 ];
-$("books").innerHTML=books.map(b=>`<div class="${b[3]?'flag':'card'}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(b[0])}</b><span class="ref">${esc(b[1])}</span></div><div style="font-weight:400;margin-top:4px">${esc(b[2])}</div>${b[0].startsWith('Accommodation')?'<div style="margin-top:6px">The Erna Low voucher says “no accom”. Confirm the chalet booking directly.</div>':''}</div>`).join("");
+$("books").innerHTML=books.map(b=>{const[t,r,s,f,rows,imgs,pdf]=b;const head=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(t)}</b><span class="ref">${esc(r)}</span></div><div style="font-weight:400;margin-top:4px">${esc(s)}</div>`;
+ if(!rows)return`<div class="flag">${head}</div>`;
+ return`<details class="${f?'flag':'card'} doc"><summary>${head}<span class="more">Details${imgs?' and documents':''}</span></summary><dl>${rows.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>${(imgs||[]).map(i=>`<a href="${i}" target="_blank" rel="noopener"><img src="${i}" alt="${esc(t)} document" loading="lazy"></a>`).join("")}${pdf?`<a class="pdf" href="${pdf}" target="_blank" rel="noopener">Open PDF</a>`:''}</details>`}).join("");
 
 const hire=[["Dipesh","Performance ski + boots","Helmet"],["Rita","Evolution ski + boots","Helmet"],["Anoushka","Performance ski + boots","Helmet"],["Amber","Evolution ski + boots","Helmet"]];
 $("hire").innerHTML=hire.map(r=>`<tr>${r.map(c=>`<td style="padding:6px 0;border-top:1px solid var(--line)">${esc(c)}</td>`).join("")}</tr>`).join("");
@@ -163,7 +179,7 @@ const wx=[["Sat 19",-0.2,-2.6,"Heavy snow overnight, about 15–20 cm"],["Sun 20
 const lo=-9,hi=2,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1);
 $("wx").innerHTML=wx.map(w=>`<div class="card" style="padding:10px 14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${w[0]}</b><span>${w[2]}° / ${w[1]}°C</span></div><div style="position:relative;height:10px;background:var(--line);border-radius:5px;margin:8px 0"><div style="position:absolute;left:${pc(w[2])}%;width:${(pc(w[1])-pc(w[2])).toFixed(1)}%;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6)"></div></div><div class="mut">${esc(w[3])}</div></div>`).join("");
 
-const todo=["Forward the trip round-up email to Jane and Karl","Confirm the Chalet Altitude booking (voucher says “no accom”)","Book the Geneva transfer or a car with winter tyres or chains","Buy winter sports travel insurance","Check in online with easyJet for everyone and save boarding passes","Boltons: book Prebook Security for 09:15","Download the Prebook Security QR code","Bring a physical card for the Skiset deposit","Bring cash or a non-Amex card for the €500 chalet deposit","Passports and GHIC cards","Priority Pass card","Print or save the Erna Low vouchers (hire and lift passes)","Goggles, gloves, ski socks, buff, sunscreen","Thermals and a warm mid layer (it stays below freezing)","Phone chargers and a European plug adapter"];
+const todo=["Forward the trip round-up email to Jane and Karl","Confirm the Chalet Altitude booking (voucher says “no accom”)","Book the Geneva transfer or a car with winter tyres or chains","Buy winter sports travel insurance","Check in online with easyJet for everyone and save boarding passes","Boltons: book Prebook Security for 09:15","Bring a physical card for the Skiset deposit","Bring cash or a non-Amex card for the €500 chalet deposit","Passports and GHIC cards","Priority Pass card","Print or save the Erna Low vouchers (hire and lift passes)","Goggles, gloves, ski socks, buff, sunscreen","Thermals and a warm mid layer (it stays below freezing)","Phone chargers and a European plug adapter"];
 let done={};try{done=JSON.parse(localStorage.getItem("arc-todo")||"{}")}catch(e){}
 const drawTodo=()=>{$("todo").innerHTML=todo.map((t,i)=>`<label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:6px 0"><input type="checkbox" data-i="${i}" ${done[i]?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"><span style="${done[i]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}</span></label>`).join("")};
 drawTodo();
