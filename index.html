@@ -134,7 +134,7 @@ const chip=f=>f&&fam==="all"?`<span class="who">${FN[f]}</span>`:"";
 const days=[
  {d:"Sat 19 Dec",t:"Travel day",s:[
   ["08:30","Parking opens","Terminal Car Park 1, ref AXG6PM8W5. Sat nav: LU2 9DH. The barrier reads the number plate.",0,"p"],
-  ["","Getting to Luton","Let Dipesh know how you're travelling and when you'll arrive.",1,"b"],
+  ["","Getting to Luton","Email dpeche.uk@gmail.com how you're travelling and when you'll arrive.",1,"b"],
   ["08:45","Meet at the terminal","Patels and Boltons together."],
   ["09:00","easyJet bag drop","Bag drop closes 11:00."],
   ["09:15","Prebook Security","Slot 09:15–09:30. The QR code (4 passengers) is in Bookings.",0,"p"],
@@ -165,13 +165,13 @@ const days=[
 ];
 const drawDays=()=>{$("days").innerHTML=days.map(x=>{const st=x.s.filter(s=>vis(s[4]));return st.length?`<div class="day"><b>${esc(x.d)}</b><span>${esc(x.t)}</span></div>`+st.map(s=>`<div class="step"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b>${s[3]?'<span class="tbc">TBC</span>':''}${chip(s[4])}${s[2]?`<p>${esc(s[2])}</p>`:''}</div></div>`).join(""):""}).join("")};
 
-const sortme={all:"To sort before Saturday: the Geneva transfer, travel insurance, confirmation of the Chalet Altitude booking (voucher says “no accom”) and all of the Boltons’ details.",p:"To sort before Saturday: confirm the Chalet Altitude booking (voucher says “no accom”), the Geneva transfer and travel insurance.",b:"Boltons: send Dipesh your flight reference, accommodation, ski hire and lift pass details, and how you're getting to Luton. Book the free 09:15 Prebook Security slot."};
+const sortme={all:"To sort before Saturday: the Geneva transfer, travel insurance, confirmation of the Chalet Altitude booking (voucher says “no accom”) and all of the Boltons’ details.",p:"To sort before Saturday: confirm the Chalet Altitude booking (voucher says “no accom”), the Geneva transfer and travel insurance.",b:"Boltons: forward your flight, accommodation, ski hire and lift pass confirmations, and how you're getting to Luton, to "};
 
 // [title, ref, summary, flag, rows, images, pdf, family]
 const books=[
  ["Flights · easyJet","KDBKZ9M","Out EZY2543 Sat 19 12:00 · Back EZY2546 Sat 26 17:15",0,
   [["Out","EZY2543 Sat 19 Dec, Luton 12:00 → Geneva 14:45"],["Luton bag drop","09:00–11:00"],["Seats out","Dipesh 9A · Rita 9B · Anoushka 9C · Amber 9D"],["Back","EZY2546 Sat 26 Dec, Geneva 17:15 → Luton 18:00"],["Geneva bag drop","15:15–16:25"],["Seats back","Dipesh 8A · Rita 8B · Anoushka 8C · Amber 8D"],["Bags","4 × 23 kg hold bags + 1 under-seat bag each (45 × 36 × 20 cm)"],["Check-in","Online, closes 2 h before departure. Passport details needed."]],0,0,"p"],
- ["Flights","TBC","Are you on EZY2543 out and EZY2546 back? Send your booking reference.",1,0,0,0,"b"],
+ ["Flights","TBC","Are you on EZY2543 out and EZY2546 back? Forward your confirmation to dpeche.uk@gmail.com.",1,0,0,0,"b"],
  ["Parking · Luton Terminal Car Park 1","AXG6PM8W5","Sat 19 08:30 → Sat 26 19:30",0,
   [["Entry","Sat 19 Dec 08:30"],["Exit by","Sat 26 Dec 19:30 (2 h grace)"],["Sat nav","LU2 9DH"],["Barrier","Number-plate recognition. If it doesn't open, take a ticket and quote the booking ref on exit."],["Paid","£132.49"],["Help","0345 303 7397 · luton.customerservices@apcoa.com"]],0,0,"p"],
  ["Getting to Luton","TBC","How you're travelling and when you'll arrive. Aim for 08:45.",1,0,0,0,"b"],
@@ -184,13 +184,13 @@ const books=[
   [["Booking","WSH1170398 · on Dipesh's Priority Pass, so go in together"],["Arrive","09:30–09:45, airside after security"],["Bring","Booking ref, boarding pass and photo ID"],["Max stay","3 hours before the flight"]],0,0,"b"],
  ["Lift passes · Les Arcs Classic","0007-00A2F1C","3 adult + 1 junior, 6 days from Sun 20 · prepaid",0,
   [["Passes","3 × adult family (18–64), 1 × junior family (13–17)"],["Valid","6 days from Sun 20 Dec"],["Collect","Pass office next to the ESF and medical centre. Show this voucher; nothing to pay."],["Erna Low","+44 161 711 1932"]],["docs/lift-passes-1.jpg"],"docs/lift-passes.pdf","p"],
- ["Lift passes","TBC","Bought already, or buying in resort?",1,0,0,0,"b"],
+ ["Lift passes","TBC","Bought already, or buying in resort? Forward to dpeche.uk@gmail.com.",1,0,0,0,"b"],
  ["Ski hire · Skiset Arolles","0007-00A2F1C","4 packs + helmets, 6 days",0,
   [["Shop","386 route des Arolles, Résidence Les Arolles"],["Hours","Sat 09:00–19:00 · Sun 08:30–18:30 · Mon 09:00–12:30, 15:00–18:30 · Tue–Thu 09:00–11:30, 15:00–18:30 · Fri 09:00–12:30, 14:00–19:00"],["Rules","All four collect together. Physical card for the deposit; no phone wallets."],["Provider ref","TR26-0063968"]],["docs/ski-hire-1.jpg","docs/ski-hire-2.jpg"],"docs/ski-hire.pdf","p"],
- ["Ski hire","TBC","Shop, collection time and reference.",1,0,0,0,"b"],
+ ["Ski hire","TBC","Shop, collection time and reference. Forward to dpeche.uk@gmail.com.",1,0,0,0,"b"],
  ["Accommodation · Chalet Altitude","Check","Voucher says “no accom”. Confirm the chalet booking directly.",1,
   [["Address","316 route des Arolles, Arc 2000, 73700 Bourg Saint Maurice"],["Check-in","From 17:00 Sat 19 Dec"],["Check-out","By 10:00 Sat 26 Dec, with inventory check"],["Reception","Sat 08:00–22:00 · Sun–Fri 08:00–13:00, 16:00–21:00"],["Late arrival","Call +33 4 79 04 03 72 before 18:00"],["Email","reception2000@chalet-altitude.com"],["Deposit","€500, cash or card (not Amex)"],["Tourist tax","About €3.70 per person per night"],["Extras","Logs €12 · washer and dryer €12 per wash · bathrobe €10/week"]],["docs/accommodation-1.jpg","docs/accommodation-2.jpg"],"docs/accommodation.pdf","p"],
- ["Accommodation","TBC","Where you're staying, check-in time and booking reference.",1,0,0,0,"b"],
+ ["Accommodation","TBC","Where you're staying, check-in time and booking reference. Forward to dpeche.uk@gmail.com.",1,0,0,0,"b"],
  ["Transfer · Geneva ↔ Arc 2000","TBC","Company, pickup time and reference. If hiring a car: winter tyres or chains.",1],
  ["Travel insurance","TBC","Must include winter sports and mountain rescue.",1,0,0,0,"p"],
  ["Travel insurance","TBC","Must include winter sports and mountain rescue.",1,0,0,0,"b"]
@@ -204,13 +204,13 @@ const hire=[["Dipesh","Performance ski + boots","Helmet"],["Rita","Evolution ski
 $("hire").innerHTML=hire.map(r=>`<tr>${r.map(c=>`<td style="padding:6px 0;border-top:1px solid var(--line)">${esc(c)}</td>`).join("")}</tr>`).join("");
 
 // [id, text, family]
-const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Send Dipesh your flight booking reference","b"],["b-lut","Tell Dipesh how you're getting to Luton and when","b"],["b-sec","Book the free 09:15 Prebook Security slot","b"],["b-acc","Send accommodation, ski hire and lift pass details","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
+const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Forward your easyJet confirmation to dpeche.uk@gmail.com","b"],["b-lut","Tell Dipesh how you're getting to Luton and when","b"],["b-sec","Book the free 09:15 Prebook Security slot","b"],["b-acc","Forward accommodation, ski hire and lift pass confirmations to dpeche.uk@gmail.com","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
 let done={};try{done=JSON.parse(localStorage.getItem("arc-todo2")||"{}")}catch(e){}
 const drawTodo=()=>{$("todo").innerHTML=todo.filter(t=>vis(t[2])).map(([id,t,w])=>`<label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:6px 0"><input type="checkbox" data-i="${id}" ${done[id]?"checked":""} style="width:22px;height:22px;accent-color:var(--acc);flex:none"><span style="${done[id]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}${chip(w)}</span></label>`).join("")};
 $("todo").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("arc-todo2",JSON.stringify(done))}catch(x){}drawTodo()});
 $("reset").addEventListener("click",()=>{done={};try{localStorage.removeItem("arc-todo2")}catch(x){}drawTodo()});
 
-const drawAll=()=>{$("sortme").textContent=sortme[fam];drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
+const drawAll=()=>{$("sortme").innerHTML=esc(sortme[fam])+(fam==="b"?`<a href="mailto:dpeche.uk@gmail.com?subject=Ski%20trip%20-%20Bolton%20bookings">dpeche.uk@gmail.com</a>. They'll appear here automatically. Also book the free 09:15 Prebook Security slot.`:"");drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
 $("fam").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;fam=f;try{localStorage.setItem("arc-fam",f)}catch(x){}drawAll()});
 drawAll();
 
