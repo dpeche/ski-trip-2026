@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc 2000 ski trip</title>
+<meta name="claude:search" content="A phone-friendly trip guide for a week-long family ski holiday in Arc 2000, Les Arcs. It shows the day-by-day plan, booking references, a snow forecast, a packing and to-do checklist, French phrases and emergency numbers in tabs. Styled like an alpine trail map in deep blue and snow white with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0a1428);--card:light-dark(#fff,#13213d);--ink:light-dark(#0c1730,#eaf0fa);--mut:light-dark(#53617a,#9fb0cc);--line:light-dark(#dbe2ec,#243457);--deep:#0b2a5b;--acc:#e3262f;--ok:#1d7a4c;--warn:light-dark(#fff2d6,#3a2c0c);--warnink:light-dark(#7a4b00,#ffd27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:24px;font-weight:800;margin:28px 0 12px}h3{font-size:17px}
+a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.flag{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 16px;margin:10px 0;font-weight:600}
+.ref{font-weight:800;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:22px 0 0;position:relative;overflow:hidden}
+header h1{font-size:40px;font-weight:800}
+header p{margin:6px 0 0;color:#c9d6ee}
+.peaks{display:block;width:100%;height:90px;margin-top:10px}
+#count{font-size:15px;font-weight:600;color:#fff;margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:3px solid var(--acc)}
+nav .scroll{display:flex;gap:4px;padding:6px 12px;max-width:760px;margin:0 auto}
+nav a{flex:none;color:#c9d6ee;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;min-height:44px}
+nav a[aria-current]{background:#fff;color:var(--deep)}
+.scroll{overflow-x:auto}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Arc 2000</h1>
+    <p>Les Arcs · Sat 19 – Sat 26 Dec 2026 · Patels &amp; Boltons</p>
+    <div id="count"></div>
+  </div>
+  <svg class="peaks" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 L60 30 L95 55 L150 8 L205 60 L245 35 L300 70 L345 22 L400 60 L400 90Z" fill="#f6f8fb"/>
+    <path d="M150 8 L168 26 L158 24 L150 32 L142 22 L134 24Z M345 22 L358 36 L350 34 L345 40 L338 33Z M60 30 L72 42 L64 40 L58 46 L52 40Z" fill="#fff"/>
+    <path d="M150 8 L205 60 L300 70" stroke="#e3262f" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  </svg>
+</header>
+<nav><div class="scroll" id="tabs"></div></nav>
+
+<style>
+section{display:none;padding-bottom:40px}section.on{display:block}
+.day{margin:22px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day b{font-size:20px;font-weight:800}.day span{color:var(--mut);font-size:14px}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step time{font-weight:800;color:var(--acc)}.step p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.tbc{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px}
+</style>
+<main class="wrap">
+
+<section id="plan">
+  <div class="flag">To sort before Saturday: accommodation confirmation (voucher says “no accom”), the Geneva transfer, travel insurance and the Boltons’ details. Tick these off in the checklist.</div>
+  <div id="days"></div>
+</section>
+
+<section id="bookings">
+  <h2>Bookings</h2>
+  <div id="books"></div>
+  <h3 style="margin-top:22px">Ski hire, Skiset Arolles</h3>
+  <div class="card">
+    <table class="stack" style="width:100%;border-collapse:collapse">
+      <thead><tr><th align="left">Who</th><th align="left">Pack</th><th align="left">Extras</th></tr></thead>
+      <tbody id="hire"></tbody>
+    </table>
+    <p class="mut">Customer IDs 6733705–6733708. Booked for Patels only. Boltons: add yours here once you have it.</p>
+  </div>
+</section>
+
+<section id="snow">
+  <h2>Snow forecast</h2>
+  <p class="mut">Arc 2000 forecast, as checked on Thu 17 Dec. Check the resort's own snow report on lesarcs.com for live figures.</p>
+  <div id="wx"></div>
+  <div class="card"><b>Read:</b> heavy snow on Saturday night means powder on Sunday and Monday. It stays below freezing all week. Wednesday 23rd looks clear and calm.</div>
+</section>
+
+<section id="checklist">
+  <h2>Checklist</h2>
+  <p class="mut">Ticks are saved on this phone only.</p>
+  <div id="todo"></div>
+  <button id="reset" style="margin-top:12px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit">Clear ticks</button>
+</section>
+
+<section id="french">
+  <h2>French phrases</h2>
+  <div id="fr"></div>
+</section>
+
+<section id="help">
+  <h2>Money</h2>
+  <div class="card"><b>Pay in euros, always.</b> When a card terminal offers GBP, decline it. Choose EUR, because the shop's conversion rate is poor.</div>
+  <div class="card">Skiset needs a <b>physical</b> debit or credit card as a deposit. Phone wallets aren't accepted.</div>
+  <div class="card">Chalet damage deposit: <b>€500</b>, cash or card, not Amex. Tourist tax: about €3.70 per person per night, paid locally.</div>
+  <h2>Emergency</h2>
+  <div id="sos"></div>
+  <div class="card"><b>Accident on the piste:</b> make the injured person safe and plant crossed skis in the snow above them. Then call 112, or tell the nearest lift operator, who will radio the ski patrol. Note the piste name and the nearest marker post.</div>
+  <div class="card">Take your <b>GHIC</b> card and your travel insurance policy number. Insurance must cover winter sports, including mountain rescue.</div>
+</section>
+
+</main>
+
+<script>
+{
+const tabs=[["plan","Plan"],["bookings","Bookings"],["snow","Snow"],["checklist","Checklist"],["french","French"],["help","Money & help"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+const days=[
+ {d:"Sat 19 Dec",t:"Travel day",s:[
+  ["08:30","Parking opens","Terminal Car Park 1, ref AXG6PM8W5. Sat nav: LU2 9DH. The barrier reads the number plate."],
+  ["08:45","Arrive at the terminal","Boltons: meet the Patels here."],
+  ["09:00","easyJet bag drop","Bag drop closes 11:00."],
+  ["09:15","Prebook Security","Slot 09:15–09:30, entry allowed 09:00–09:30. Have the QR code ready."],
+  ["09:30","My Lounge (airside)","Patels WSH1170396 · Boltons WSH1170398. Bring boarding pass, passport and Priority Pass."],
+  ["11:00","Head to the gate",""],
+  ["12:00","EZY2543 Luton → Geneva","easyJet ref KDBKZ9M (Patels)."],
+  ["14:45","Land in Geneva","Local time, one hour ahead of the UK."],
+  ["15:30","Transfer to Arc 2000","About 3 hours, with snow forecast that evening. Company and pickup time to be confirmed.","tbc"],
+  ["17:00","Check in at Chalet Altitude","316 route des Arolles. Reception is open until 22:00 on Saturdays. If you'll be late, call +33 4 79 04 03 72 before 18:00."],
+  ["19:00","Skiset Arolles closes","If there's time, collect the kit tonight. All four must go together, with a physical card."]]},
+ {d:"Sun 20 Dec",t:"First ski day",s:[
+  ["08:30","Skiset opens","386 route des Arolles, a couple of minutes from the chalet."],
+  ["","Collect lift passes","Pass office next to the ESF and the medical centre. Show the Erna Low voucher; the passes are prepaid."],
+  ["","Ski","Fresh snow is forecast after Saturday night."]]},
+ {d:"Mon 21 – Thu 24 Dec",t:"Ski days",s:[["","Ski","Thursday 24th is Christmas Eve. Check restaurant bookings early."]]},
+ {d:"Fri 25 Dec",t:"Christmas Day · last ski day",s:[["19:00","Return hire kit","Skiset is open on Friday 09:00–12:30 and 14:00–19:00."]]},
+ {d:"Sat 26 Dec",t:"Home",s:[
+  ["10:00","Check out of the chalet","Keys back and inventory check. Take the bins down."],
+  ["12:00","Leave for Geneva","Suggested time: allows about 3 hours plus snow.","tbc"],
+  ["17:15","EZY2546 Geneva → Luton",""],
+  ["18:00","Land at Luton",""],
+  ["19:30","Parking booking ends","There's a 2-hour grace period after that."]]}
+];
+$("days").innerHTML=days.map(x=>`<div class="day"><b>${esc(x.d)}</b><span>${esc(x.t)}</span></div>`+x.s.map(s=>`<div class="step"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b>${s[3]?'<span class="tbc">TBC</span>':''}${s[2]?`<p>${esc(s[2])}</p>`:''}</div></div>`).join("")).join("");
+
+const books=[
+ ["Flights · easyJet","KDBKZ9M","Out: EZY2543 Sat 19, Luton 12:00 → Geneva 14:45. Back: EZY2546 Sat 26, Geneva 17:15 → Luton 18:00. Online check-in closes 2 hours before departure."],
+ ["Parking · Luton Terminal Car Park 1","AXG6PM8W5","Sat 19 08:30 → Sat 26 19:30. Paid £132.49."],
+ ["Prebook Security · Luton","QR by email","Sat 19, 09:15–09:30 slot."],
+ ["Lounge · My Lounge Luton","WSH1170396 / WSH1170398","Patels and Boltons, arriving 09:30–09:45."],
+ ["Package · Erna Low","0007-00A2F1C","Lift passes and ski hire. Erna Low: +44 161 711 1932."],
+ ["Lift passes · Les Arcs Classic","0007-00A2F1C","3 adult + 1 junior (13–17), 6 days from Sun 20. Prepaid. Collect at the pass office next to the ESF."],
+ ["Accommodation · Chalet Altitude","Check","316 route des Arolles, Arc 2000. Check-in 17:00 Sat 19, check-out 10:00 Sat 26. Reception +33 4 79 04 03 72 · reception2000@chalet-altitude.com","flag"],
+ ["Transfer · Geneva ↔ Arc 2000","TBC","Company, pickup time and reference. If hiring a car: winter tyres or chains.","flag"],
+ ["Travel insurance","TBC","Must include winter sports and mountain rescue.","flag"],
+ ["Boltons","TBC","Flight reference, security slot and how they're getting to Luton.","flag"]
+];
+$("books").innerHTML=books.map(b=>`<div class="${b[3]?'flag':'card'}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(b[0])}</b><span class="ref">${esc(b[1])}</span></div><div style="font-weight:400;margin-top:4px">${esc(b[2])}</div>${b[0].startsWith('Accommodation')?'<div style="margin-top:6px">The Erna Low voucher says “no accom”. Confirm the chalet booking directly.</div>':''}</div>`).join("");
+
+const hire=[["Dipesh","Performance ski + boots","Helmet"],["Rita","Evolution ski + boots","Helmet"],["Anoushka","Performance ski + boots","Helmet"],["Amber","Evolution ski + boots","Helmet"]];
+$("hire").innerHTML=hire.map(r=>`<tr>${r.map(c=>`<td style="padding:6px 0;border-top:1px solid var(--line)">${esc(c)}</td>`).join("")}</tr>`).join("");
+
+const wx=[["Sat 19",-0.2,-2.6,"Heavy snow overnight, about 15–20 cm"],["Sun 20",-0.5,-3.3,"Light snow"],["Mon 21",-1.8,-5.5,"Cloud, light snow"],["Tue 22",-2.9,-6.2,"Cloud, light snow"],["Wed 23",-2.4,-7.5,"Clear and calm"],["Thu 24",-3.2,-7.8,"Cloudy"]];
+const lo=-9,hi=2,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+$("wx").innerHTML=wx.map(w=>`<div class="card" style="padding:10px 14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${w[0]}</b><span>${w[2]}° / ${w[1]}°C</span></div><div style="position:relative;height:10px;background:var(--line);border-radius:5px;margin:8px 0"><div style="position:absolute;left:${pc(w[2])}%;width:${(pc(w[1])-pc(w[2])).toFixed(1)}%;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6)"></div></div><div class="mut">${esc(w[3])}</div></div>`).join("");
+
+const todo=["Forward the trip round-up email to Jane and Karl","Confirm the Chalet Altitude booking (voucher says “no accom”)","Book the Geneva transfer or a car with winter tyres or chains","Buy winter sports travel insurance","Check in online with easyJet for everyone and save boarding passes","Boltons: book Prebook Security for 09:15","Download the Prebook Security QR code","Bring a physical card for the Skiset deposit","Bring cash or a non-Amex card for the €500 chalet deposit","Passports and GHIC cards","Priority Pass card","Print or save the Erna Low vouchers (hire and lift passes)","Goggles, gloves, ski socks, buff, sunscreen","Thermals and a warm mid layer (it stays below freezing)","Phone chargers and a European plug adapter"];
+let done={};try{done=JSON.parse(localStorage.getItem("arc-todo")||"{}")}catch(e){}
+const drawTodo=()=>{$("todo").innerHTML=todo.map((t,i)=>`<label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:6px 0"><input type="checkbox" data-i="${i}" ${done[i]?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"><span style="${done[i]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}</span></label>`).join("")};
+drawTodo();
+$("todo").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("arc-todo",JSON.stringify(done))}catch(x){}drawTodo()});
+$("reset").addEventListener("click",()=>{done={};try{localStorage.removeItem("arc-todo")}catch(x){}drawTodo()});
+
+const fr=[["Hello / Good evening","Bonjour / Bonsoir"],["Please / Thank you","S’il vous plaît / Merci"],["I’m collecting our ski hire","Je viens chercher notre location de skis"],["Our lift passes, please","Nos forfaits, s’il vous plaît"],["Where is the chairlift?","Où est le télésiège ?"],["A table for eight","Une table pour huit"],["I’m vegetarian","Je suis végétarien"],["The bill, please","L’addition, s’il vous plaît"],["In euros, please","En euros, s’il vous plaît"],["Help!","Au secours !"],["Call the ski patrol","Appelez les pisteurs"],["It hurts here","J’ai mal ici"]];
+$("fr").innerHTML=fr.map(p=>`<div class="card" style="padding:10px 14px"><div class="mut">${esc(p[0])}</div><b style="font-size:18px">${esc(p[1])}</b></div>`).join("");
+
+const sos=[["Emergency (any)","112"],["Medical emergency (SAMU)","15"],["Fire and rescue","18"],["Police","17"],["Chalet Altitude reception","+33 4 79 04 03 72"],["Erna Low","+44 161 711 1932"],["Medical centre","Arc 2000, next to the ESF and lift pass office"]];
+$("sos").innerHTML=sos.map(s=>`<div class="card" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("");
+
+const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),today=new Date(y,m,d),go=new Date(2026,11,19),back=new Date(2026,11,26);
+const dd=Math.round((go-today)/864e5);
+$("count").textContent=dd>1?`${dd} days to go`:dd===1?"Tomorrow!":today<=back?"On the mountain":"Back home";
+
+$("tabs").innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join("");
+const show=()=>{const h=location.hash.slice(1),id=tabs.some(t=>t[0]===h)?h:"plan";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll("#tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body>
+</html>
