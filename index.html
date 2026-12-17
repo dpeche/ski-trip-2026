@@ -210,7 +210,7 @@ const drawTodo=()=>{$("todo").innerHTML=todo.filter(t=>vis(t[2])).map(([id,t,w])
 $("todo").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("arc-todo2",JSON.stringify(done))}catch(x){}drawTodo()});
 $("reset").addEventListener("click",()=>{done={};try{localStorage.removeItem("arc-todo2")}catch(x){}drawTodo()});
 
-const drawAll=()=>{$("sortme").innerHTML=esc(sortme[fam])+(fam==="b"?`<a href="mailto:dpeche.uk@gmail.com?subject=Ski%20trip%20-%20Bolton%20bookings">dpeche.uk@gmail.com</a>. They'll appear here automatically.`:"");drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
+const drawAll=()=>{$("sortme").innerHTML=esc(sortme[fam])+(fam==="b"?`<a href="mailto:dpeche.uk@gmail.com?subject=Ski%20trip%20-%20Bolton%20bookings">dpeche.uk@gmail.com</a>. They'll be added here.`:"");drawDays();drawBooks();drawTodo();$("fam").innerHTML=[["all","Everyone"],["p","Patels"],["b","Boltons"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===fam}">${l}</button>`).join("")};
 $("fam").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;fam=f;try{localStorage.setItem("arc-fam",f)}catch(x){}drawAll()});
 drawAll();
 
