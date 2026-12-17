@@ -134,7 +134,7 @@ const chip=f=>f&&fam==="all"?`<span class="who">${FN[f]}</span>`:"";
 const days=[
  {d:"Sat 19 Dec",t:"Travel day",s:[
   ["08:30","Parking opens","Terminal Car Park 1, ref AXG6PM8W5. Sat nav: LU2 9DH. The barrier reads the number plate.",0,"p"],
-  ["","Getting to Luton","Email dpeche.uk@gmail.com how you're travelling and when you'll arrive.",1,"b"],
+  ["08:30","Drive to Luton and park","Parking booking to be confirmed. Forward it to dpeche.uk@gmail.com.",1,"b"],
   ["08:45","Meet at the terminal","Patels and Boltons together."],
   ["09:00","easyJet bag drop","Bag drop closes 11:00."],
   ["09:15","Prebook Security","Slot 09:15–09:30. The QR code (4 passengers) is in Bookings.",0,"p"],
@@ -161,11 +161,11 @@ const days=[
   ["15:15","Geneva bag drop opens","Bag drop closes 16:25."],
   ["17:15","EZY2546 Geneva → Luton","Seats 8A–8D.",0,"p"],
   ["18:00","Land at Luton",""],
-  ["19:30","Parking booking ends","There's a 2-hour grace period after that.",0,"p"]]}
+  ["19:30","Parking booking ends","There's a 2-hour grace period after that.",0,"p"],["","Collect car and drive home","Parking booking to be confirmed.",1,"b"]]}
 ];
 const drawDays=()=>{$("days").innerHTML=days.map(x=>{const st=x.s.filter(s=>vis(s[4]));return st.length?`<div class="day"><b>${esc(x.d)}</b><span>${esc(x.t)}</span></div>`+st.map(s=>`<div class="step"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b>${s[3]?'<span class="tbc">TBC</span>':''}${chip(s[4])}${s[2]?`<p>${esc(s[2])}</p>`:''}</div></div>`).join(""):""}).join("")};
 
-const sortme={all:"To sort before Saturday: the Geneva transfer, travel insurance, confirmation of the Chalet Altitude booking (voucher says “no accom”) and all of the Boltons’ details.",p:"To sort before Saturday: confirm the Chalet Altitude booking (voucher says “no accom”), the Geneva transfer and travel insurance.",b:"Boltons: forward your flight, accommodation, ski hire and lift pass confirmations, and how you're getting to Luton, to "};
+const sortme={all:"To sort before Saturday: the Geneva transfer, travel insurance, confirmation of the Chalet Altitude booking (voucher says “no accom”) and all of the Boltons’ details.",p:"To sort before Saturday: confirm the Chalet Altitude booking (voucher says “no accom”), the Geneva transfer and travel insurance.",b:"Boltons: forward your flight, accommodation, ski hire and lift pass confirmations and your Luton parking booking to "};
 
 // [title, ref, summary, flag, rows, images, pdf, family]
 const books=[
@@ -174,7 +174,7 @@ const books=[
  ["Flights","TBC","Are you on EZY2543 out and EZY2546 back? Forward your confirmation to dpeche.uk@gmail.com.",1,0,0,0,"b"],
  ["Parking · Luton Terminal Car Park 1","AXG6PM8W5","Sat 19 08:30 → Sat 26 19:30",0,
   [["Entry","Sat 19 Dec 08:30"],["Exit by","Sat 26 Dec 19:30 (2 h grace)"],["Sat nav","LU2 9DH"],["Barrier","Number-plate recognition. If it doesn't open, take a ticket and quote the booking ref on exit."],["Paid","£132.49"],["Help","0345 303 7397 · luton.customerservices@apcoa.com"]],0,0,"p"],
- ["Getting to Luton","TBC","How you're travelling and when you'll arrive. Aim for 08:45.",1,0,0,0,"b"],
+ ["Parking · Luton","TBC","Driving your own car. Forward your parking booking to dpeche.uk@gmail.com. Terminal Car Park 1 is closest; the Patels are there.",1,0,0,0,"b"],
  ["Prebook Security · Luton","EZY2543 · 4 pax","Sat 19, 09:15–09:30. Tap for QR code",0,
   [["Slot","Sat 19 Dec, 09:15–09:30 (±15 min window)"],["Lane","VQ"],["Show","QR code at the queue entrance (also in Apple Wallet)"]],["docs/security-pass-patels.jpg","docs/security-qr.png"],0,"p"],
  ["Prebook Security · Luton","Booked","Sat 19 Dec, EZY2543. QR code is in the Boltons’ email",0,[["Status","Booked"],["Show","QR code from your Prebook Security email at the queue entrance"],["Window","15 minutes either side of your slot"]],0,0,"b"],
@@ -204,7 +204,7 @@ const hire=[["Dipesh","Performance ski + boots","Helmet"],["Rita","Evolution ski
 $("hire").innerHTML=hire.map(r=>`<tr>${r.map(c=>`<td style="padding:6px 0;border-top:1px solid var(--line)">${esc(c)}</td>`).join("")}</tr>`).join("");
 
 // [id, text, family]
-const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Forward your easyJet confirmation to dpeche.uk@gmail.com","b"],["b-lut","Tell Dipesh how you're getting to Luton and when","b"],["b-acc","Forward accommodation, ski hire and lift pass confirmations to dpeche.uk@gmail.com","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
+const todo=[["fwd","Forward the trip round-up email to Jane and Karl","p"],["chalet","Confirm the Chalet Altitude booking (voucher says “no accom”)","p"],["b-ref","Forward your easyJet confirmation to dpeche.uk@gmail.com","b"],["b-lut","Book Luton parking and forward it to dpeche.uk@gmail.com","b"],["b-acc","Forward accommodation, ski hire and lift pass confirmations to dpeche.uk@gmail.com","b"],["xfer","Book the Geneva transfer or a car with winter tyres or chains"],["ins","Buy winter sports travel insurance"],["chk","Check in online with easyJet and save boarding passes"],["card","Bring a physical card for the ski hire deposit"],["dep","Bring cash or a non-Amex card for the €500 chalet deposit","p"],["pass","Passports and GHIC cards"],["pp","Priority Pass card (it covers the Boltons too)","p"],["vou","Print or save the Erna Low vouchers (hire and lift passes)","p"],["kit","Goggles, gloves, ski socks, buff, sunscreen"],["warm","Thermals and a warm mid layer (it stays below freezing)"],["chg","Phone chargers and a European plug adapter"]];
 let done={};try{done=JSON.parse(localStorage.getItem("arc-todo2")||"{}")}catch(e){}
 const drawTodo=()=>{$("todo").innerHTML=todo.filter(t=>vis(t[2])).map(([id,t,w])=>`<label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:6px 0"><input type="checkbox" data-i="${id}" ${done[id]?"checked":""} style="width:22px;height:22px;accent-color:var(--acc);flex:none"><span style="${done[id]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}${chip(w)}</span></label>`).join("")};
 $("todo").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("arc-todo2",JSON.stringify(done))}catch(x){}drawTodo()});
